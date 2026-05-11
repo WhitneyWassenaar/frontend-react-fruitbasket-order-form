@@ -1,6 +1,6 @@
 import "./FruitContainer.css";
 // eslint-disable-next-line react/prop-types
-function FruitContainer({fruitIcon, fruitName, counter}) {
+function FruitContainer({fruitIcon, fruitName, counter, setCounter}) {
     return (
         <div className="fruit-container">
             <h2>{fruitIcon}{fruitName}</h2>

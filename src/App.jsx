@@ -175,9 +175,9 @@ function App() {
                     </Button>
                 </section>
             </form>
-            <Footer
-                className={"footer"}
-            />
+            {/*<Footer*/}
+            {/*    className={"footer"}*/}
+            {/*/>*/}
         </>
     )
 }

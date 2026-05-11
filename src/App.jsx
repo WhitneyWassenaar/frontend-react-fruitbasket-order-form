@@ -7,7 +7,7 @@ function App() {
 
   return (
     <>
-        <div className="container">
+        <form className="container">
             <h1>Fruitmand bezorgservice</h1>
             <FruitContainer
             fruitIcon={"🍓"}
@@ -28,7 +28,8 @@ function App() {
                 fruitIcon={"🥝"}
                 fruitName={"Kiwi's"}
             />
-        </div>
+            <button type="submit">Reset</button>
+        </form>
     </>
   )
 }

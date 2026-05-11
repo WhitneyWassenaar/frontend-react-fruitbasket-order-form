@@ -6,7 +6,7 @@ function FruitContainer({fruitIcon, fruitName}) {
             <h2>{fruitIcon}{fruitName}</h2>
             <button type="button">-</button>
             <button type="button">+</button>
-            <button type="submit">Reset</button>
+
         </div>
     )
 }

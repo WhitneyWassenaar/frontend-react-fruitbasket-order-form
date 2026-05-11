@@ -22,10 +22,10 @@ function App() {
             console.log("Verzonden");
             console.log(
                 {
-                    kiwiCounter:setKiwiCounter,
-                    strawberryCounter:setStrawberryCounter,
-                    bananaCounter:setBananaCounter,
-                    appleCounter:setAppleCounter
+                    kiwiCounter,
+                    strawberryCounter,
+                    bananaCounter,
+                    appleCounter
                 });
     }
 

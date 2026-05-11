@@ -15,9 +15,21 @@ function App() {
         setKiwiCounter(0);
     }
 
+    function handleSubmit(event) {
+       event.preventDefault();
+            console.log("Verzonden");
+            console.log(
+                {
+                    kiwiCounter:setKiwiCounter,
+                    strawberryCounter:setStrawberryCounter,
+                    bananaCounter:setBananaCounter,
+                    appleCounter:setAppleCounter
+                });
+    }
+
     return (
         <>
-            <form className="container">
+            <form onSubmit={handleSubmit} className="container">
                 <section className="fruit-select-section">
                     <h1>Fruitmand bezorgservice</h1>
                     <FruitContainer

@@ -8,6 +8,13 @@ function App() {
     const [appleCounter, setAppleCounter] = React.useState(0);
     const [kiwiCounter, setKiwiCounter] = React.useState(0);
 
+    const [firstName,setFirstName] = React.useState("");
+    const [lastName,setLastName] = React.useState("");
+    const [age,setAge] = React.useState("");
+    const [postalCode,setPostalCode] = React.useState("");
+    const [deliveryFrequency,setDeliveryFrequency] = React.useState("");
+    const [comment,setComment] = React.useState("");
+    const [momentOfTheDay,setMomentOfTheDay] = React.useState("");
     const [tos,setTos] = React.useState(false);
 
     function resetAllStates() {
@@ -25,11 +32,10 @@ function App() {
                     kiwiCounter,
                     strawberryCounter,
                     bananaCounter,
-                    appleCounter
+                    appleCounter,
+                    deliveryFrequency
                 });
     }
-
-
 
     return (
         <>
@@ -75,19 +81,43 @@ function App() {
                 <section className="form-section">
 
                     <label htmlFor="firstName">Voornaam</label>
-                    <input type="text" id="firstName"/>
+                    <input
+                        type="text"
+                        id="firstName"
+                        value={firstName}
+                        onChange={(event)=>setFirstName(event.target.value)}
+                    />
 
                     <label htmlFor="lastName">Achternaam</label>
-                    <input type="text" id="lastName"/>
+                    <input
+                        type="text"
+                        id="lastName"
+                        value={lastName}
+                        onChange={(event)=>setLastName(event.target.value)}
+                    />
 
                     <label htmlFor="age">Leeftijd</label>
-                    <input type="number" id="age"/>
+                    <input
+                        type="number"
+                        id="age"
+                        value={age}
+                        onChange={(event)=>setAge(event.target.value)}
+                    />
 
                     <label htmlFor="postalCode">Postcode</label>
-                    <input type="text" id="postalCode"/>
+                    <input
+                        type="text"
+                        id="postalCode"
+                        value={postalCode}
+                        onChange={(event)=>setPostalCode(event.target.value)}
+                    />
 
                     <label htmlFor="deliveryFrequency">Bezorgfrequentie</label>
-                    <select id="deliveryFrequency">
+                    <select
+                        id="deliveryFrequency"
+                        value={deliveryFrequency}
+                        onChange={(event)=>setDeliveryFrequency(event.target.value)}
+                    >
                         <option value="week">Iedere week</option>
                         <option value="2weeks">Om de week</option>
                         <option value="month">Iedere maand</option>
@@ -98,6 +128,8 @@ function App() {
                         type="radio"
                         name="momentOfTheDay"
                         value="day"
+                        checked={momentOfTheDay === "day"}
+                        onChange={(event)=>setMomentOfTheDay(event.target.value)}
                     />
                         Overdag
                     </label>
@@ -107,13 +139,21 @@ function App() {
                         type="radio"
                         name="momentOfTheDay"
                         value="evening"
+                        checked={momentOfTheDay === "evening"}
+                        onChange={(event)=>setMomentOfTheDay(event.target.value)}
                     />
                         {/* eslint-disable-next-line react/no-unescaped-entities */}
                         's Avonds
                     </label>
 
                     <label htmlFor="comment">Opmerking</label>
-                    <textarea id="comment" placeholder="Typ hier een opmerking..."></textarea>
+                    <textarea
+                        id="comment"
+                        placeholder="Typ hier een opmerking..."
+                        value={comment}
+                        onChange={(event)=>setComment(event.target.value)}
+
+                    ></textarea>
 
                     <label htmlFor="tos">
                         <input
@@ -130,10 +170,7 @@ function App() {
                     >
                         Verzend
                     </button>
-
                 </section>
-
-
             </form>
         </>
     )

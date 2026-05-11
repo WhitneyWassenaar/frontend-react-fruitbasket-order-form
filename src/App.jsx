@@ -1,6 +1,10 @@
 import React from "react";
 import './App.css'
-import FruitContainer from "./assets/components/FruitContainer.jsx";
+import FruitContainer from "./assets/components/FruitContainer/FruitContainer.jsx";
+import InputField from "./assets/components/InputField/InputField.jsx";
+import SelectField from "./assets/components/SelectField/SelectField.jsx";
+import TextareaField from "./assets/components/TextareaField/TextareaField.jsx";
+import Button from "./assets/components/Button/Button.jsx";
 
 function App() {
     const [strawberryCounter, setStrawberryCounter] = React.useState(0);
@@ -8,14 +12,14 @@ function App() {
     const [appleCounter, setAppleCounter] = React.useState(0);
     const [kiwiCounter, setKiwiCounter] = React.useState(0);
 
-    const [firstName,setFirstName] = React.useState("");
-    const [lastName,setLastName] = React.useState("");
-    const [age,setAge] = React.useState("");
-    const [postalCode,setPostalCode] = React.useState("");
-    const [deliveryFrequency,setDeliveryFrequency] = React.useState("");
-    const [comment,setComment] = React.useState("");
-    const [momentOfTheDay,setMomentOfTheDay] = React.useState("");
-    const [tos,setTos] = React.useState(false);
+    const [firstName, setFirstName] = React.useState("");
+    const [lastName, setLastName] = React.useState("");
+    const [age, setAge] = React.useState("");
+    const [postalCode, setPostalCode] = React.useState("");
+    const [deliveryFrequency, setDeliveryFrequency] = React.useState("");
+    const [comment, setComment] = React.useState("");
+    const [momentOfTheDay, setMomentOfTheDay] = React.useState("");
+    const [tos, setTos] = React.useState(false);
 
     function resetAllStates() {
         setStrawberryCounter(0);
@@ -25,16 +29,23 @@ function App() {
     }
 
     function handleSubmit(event) {
-       event.preventDefault();
-            console.log("Verzonden");
-            console.log(
-                {
-                    kiwiCounter,
-                    strawberryCounter,
-                    bananaCounter,
-                    appleCounter,
-                    deliveryFrequency
-                });
+        event.preventDefault();
+        console.log("Verzonden");
+        console.log([
+
+                ["Kiwi's",kiwiCounter],
+                ["Aardbeien",strawberryCounter],
+                ["Bananen",bananaCounter],
+                ["Appels",appleCounter],
+                ["Voornaam",firstName],
+                ["Achternaam",lastName],
+                ["Leeftijd",age],
+                ["Postcode",postalCode],
+                ["Bezorgfrequentie",deliveryFrequency],
+                ["Opmerking",comment],
+                ["Akkoord voorwaarden",tos]
+
+            ]);
     }
 
     return (
@@ -70,106 +81,96 @@ function App() {
                         setCounter={setKiwiCounter}
 
                     />
-                    <button
-                        type="button"
-                        onClick={resetAllStates}
-                    >
+                    <Button
+                    type={"button"}
+                    onClick={resetAllStates}>
                         Reset
-                    </button>
+                    </Button>
                 </section>
 
                 <section className="form-section">
-
-                    <label htmlFor="firstName">Voornaam</label>
-                    <input
-                        type="text"
-                        id="firstName"
+                    <InputField
+                        label={"Voornaam"}
+                        type={"text"}
+                        id={"firstName"}
                         value={firstName}
-                        onChange={(event)=>setFirstName(event.target.value)}
+                        setterFunction={setFirstName}
                     />
 
-                    <label htmlFor="lastName">Achternaam</label>
-                    <input
-                        type="text"
-                        id="lastName"
+                    <InputField
+                        label={"Achternaam"}
+                        type={"text"}
+                        id={"lastName"}
                         value={lastName}
-                        onChange={(event)=>setLastName(event.target.value)}
+                        setterFunction={setLastName}
                     />
 
-                    <label htmlFor="age">Leeftijd</label>
-                    <input
-                        type="number"
-                        id="age"
+                    <InputField
+                        label={"Leeftijd"}
+                        type={"number"}
+                        id={"age"}
                         value={age}
-                        onChange={(event)=>setAge(event.target.value)}
+                        setterFunction={setAge}
                     />
 
-                    <label htmlFor="postalCode">Postcode</label>
-                    <input
-                        type="text"
-                        id="postalCode"
+                    <InputField
+                        label={"Postcode"}
+                        type={"text"}
+                        id={"postalCode"}
                         value={postalCode}
-                        onChange={(event)=>setPostalCode(event.target.value)}
+                        setterFunction={setPostalCode}
                     />
 
-                    <label htmlFor="deliveryFrequency">Bezorgfrequentie</label>
-                    <select
-                        id="deliveryFrequency"
-                        value={deliveryFrequency}
-                        onChange={(event)=>setDeliveryFrequency(event.target.value)}
+                    <SelectField
+                    label={"Bezorgfrequentie"}
+                    id={"deliveryFrequency"}
+                    value={deliveryFrequency}
+                    setterFunction={setDeliveryFrequency}
                     >
                         <option value="week">Iedere week</option>
                         <option value="2weeks">Om de week</option>
                         <option value="month">Iedere maand</option>
-                    </select>
+                    </SelectField>
 
-                    <label>
-                    <input
-                        type="radio"
-                        name="momentOfTheDay"
-                        value="day"
+                    <InputField
+                        label={"Overdag"}
+                        type={"radio"}
+                        value={"day"}
+                        name={"momentOfTheDay"}
                         checked={momentOfTheDay === "day"}
-                        onChange={(event)=>setMomentOfTheDay(event.target.value)}
+                        setterFunction={setMomentOfTheDay}
                     />
-                        Overdag
-                    </label>
 
-                    <label>
-                    <input
-                        type="radio"
-                        name="momentOfTheDay"
-                        value="evening"
+                    <InputField
+                        label={"'s Avonds"}
+                        type={"radio"}
+                        value={"evening"}
+                        name={"momentOfTheDay"}
                         checked={momentOfTheDay === "evening"}
-                        onChange={(event)=>setMomentOfTheDay(event.target.value)}
+                        setterFunction={setMomentOfTheDay}
                     />
-                        {/* eslint-disable-next-line react/no-unescaped-entities */}
-                        's Avonds
-                    </label>
 
-                    <label htmlFor="comment">Opmerking</label>
-                    <textarea
-                        id="comment"
-                        placeholder="Typ hier een opmerking..."
+                    <TextareaField
+                        label={"Opmerking"}
                         value={comment}
-                        onChange={(event)=>setComment(event.target.value)}
+                        id={"comment"}
+                        placeholder={"Typ hier een opmerking..."}
+                        setterFunction={setComment}
+                    />
 
-                    ></textarea>
+                    <InputField
+                        label={"Ik ga akkoord met de voorwaarden"}
+                        type={"checkbox"}
+                        id={"tos"}
+                        checked={tos}
+                        setterFunction={setTos}
+                    />
 
-                    <label htmlFor="tos">
-                        <input
-                            type="checkbox"
-                            id="tos"
-                            checked={tos}
-                            onChange={(event)=> setTos(event.target.checked)}
-                        />
-                        Ik ga akkoord met de voorwaarden
-                    </label>
-
-                    <button
-                        type="submit"
+                    <Button
+                        type={"submit"}
                     >
-                        Verzend
-                    </button>
+                        Verzenden
+                    </Button>
                 </section>
             </form>
         </>

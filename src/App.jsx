@@ -8,6 +8,13 @@ function App() {
     const [appleCounter,setAppleCounter] = React.useState(0);
     const [kiwiCounter,setKiwiCounter] = React.useState(0);
 
+    function resetAllStates() {
+        setStrawberryCounter(0);
+        setBananaCounter(0);
+        setAppleCounter(0);
+        setKiwiCounter(0);
+    }
+
   return (
     <>
         <form className="container">
@@ -38,8 +45,14 @@ function App() {
                 fruitName={"Kiwi's"}
                 counter={kiwiCounter}
                 setCounter={setKiwiCounter}
+
             />
-            <button type="submit">Reset</button>
+            <button
+                type="button"
+                onClick={resetAllStates}
+            >
+                Reset
+            </button>
         </form>
     </>
   )

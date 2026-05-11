@@ -1,9 +1,9 @@
-// import React from "react";
+import React from "react";
 import './App.css'
 import FruitContainer from "./assets/components/FruitContainer.jsx";
 
 function App() {
-// const [counter,setCounter] = React.useState(0);
+const [counter,setCounter] = React.useState(0);
 
   return (
     <>
@@ -12,21 +12,25 @@ function App() {
             <FruitContainer
             fruitIcon={"🍓"}
             fruitName={"Aardbeien"}
+            counter={counter}
             />
 
             <FruitContainer
                 fruitIcon={"🍌"}
                 fruitName={"Bananen"}
+                counter={counter}
             />
 
             <FruitContainer
                 fruitIcon={"🍏"}
                 fruitName={"Appels"}
+                counter={counter}
             />
 
             <FruitContainer
                 fruitIcon={"🥝"}
                 fruitName={"Kiwi's"}
+                counter={counter}
             />
             <button type="submit">Reset</button>
         </form>

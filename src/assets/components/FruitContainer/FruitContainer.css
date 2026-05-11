@@ -1,0 +1,14 @@
+.fruit-container {
+    border: 2px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    font-family: sans-serif,Arial;
+}
+
+button {
+    padding: 0 15px 0 15px;
+}
+

@@ -8,6 +8,8 @@ function App() {
     const [appleCounter, setAppleCounter] = React.useState(0);
     const [kiwiCounter, setKiwiCounter] = React.useState(0);
 
+    const [tos,setTos] = React.useState(false);
+
     function resetAllStates() {
         setStrawberryCounter(0);
         setBananaCounter(0);
@@ -26,6 +28,8 @@ function App() {
                     appleCounter:setAppleCounter
                 });
     }
+
+
 
     return (
         <>
@@ -112,7 +116,12 @@ function App() {
                     <textarea id="comment" placeholder="Typ hier een opmerking..."></textarea>
 
                     <label htmlFor="tos">
-                        <input type="checkbox" id="tos"/>
+                        <input
+                            type="checkbox"
+                            id="tos"
+                            checked={tos}
+                            onChange={(event)=> setTos(event.target.checked)}
+                        />
                         Ik ga akkoord met de voorwaarden
                     </label>
 

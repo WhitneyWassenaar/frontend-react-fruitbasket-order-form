@@ -93,7 +93,7 @@ function App() {
                         <option value="month">Iedere maand</option>
                     </select>
 
-                    <label htmlFor="deliveryMomnent">
+                    <label>
                     <input
                         type="radio"
                         name="momentOfTheDay"
@@ -102,7 +102,7 @@ function App() {
                         Overdag
                     </label>
 
-                    <label htmlFor="deliveryMoment">
+                    <label>
                     <input
                         type="radio"
                         name="momentOfTheDay"

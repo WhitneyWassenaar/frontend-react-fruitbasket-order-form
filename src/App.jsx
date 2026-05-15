@@ -3,11 +3,14 @@ import React from "react";
 import './App.css'
 import './assets/components/Footer/Footer.css';
 
+
 import FruitContainer from "./assets/components/FruitContainer/FruitContainer.jsx";
 import InputField from "./assets/components/InputField/InputField.jsx";
 import SelectField from "./assets/components/SelectField/SelectField.jsx";
 import TextareaField from "./assets/components/TextareaField/TextareaField.jsx";
 import Button from "./assets/components/Button/Button.jsx";
+import Header from "./assets/components/Header/Header.jsx";
+import banner from "./assets/chatgpt_image_fruitbasket.png";
 
 // import Footer from "./assets/components/Footer/Footer.jsx";
 
@@ -18,17 +21,17 @@ function App() {
     // const [kiwiCounter, setKiwiCounter] = React.useState(0);
     // Niet meer nodig want ik gebruik nu de functie: handleFruitChange
 
-    const [fruitCounter,setFruitCounter] = React.useState({
-        strawberries:0,
-        bananas:0,
-        apples:0,
-        kiwis:0
+    const [fruitCounter, setFruitCounter] = React.useState({
+        strawberries: 0,
+        bananas: 0,
+        apples: 0,
+        kiwis: 0
     })
 
-    function handleFruitChange(fruitName,value) {
+    function handleFruitChange(fruitName, value) {
         setFruitCounter((previousState) => ({
             ...previousState,
-            [fruitName]:value,
+            [fruitName]: value,
         }))
 
     }
@@ -43,12 +46,12 @@ function App() {
     const [tos, setTos] = React.useState(false);
 
     function resetAllStates() {
-      setFruitCounter({
-          strawberries:0,
-          bananas:0,
-          apples:0,
-          kiwis:0
-      })
+        setFruitCounter({
+            strawberries: 0,
+            bananas: 0,
+            apples: 0,
+            kiwis: 0
+        })
     }
 
     function handleSubmit(event) {
@@ -56,145 +59,155 @@ function App() {
         console.log("Verzonden");
         console.log([
 
-                ["Kiwi's",fruitCounter.kiwis],
-                ["Aardbeien",fruitCounter.strawberries],
-                ["Bananen",fruitCounter.bananas],
-                ["Appels",fruitCounter.apples],
-                ["Voornaam",firstName],
-                ["Achternaam",lastName],
-                ["Leeftijd",age],
-                ["Postcode",postalCode],
-                ["Bezorgfrequentie",deliveryFrequency],
-                ["Opmerking",comment],
-                ["Akkoord voorwaarden",tos]
-            ]);
+            ["Kiwi's", fruitCounter.kiwis],
+            ["Aardbeien", fruitCounter.strawberries],
+            ["Bananen", fruitCounter.bananas],
+            ["Appels", fruitCounter.apples],
+            ["Voornaam", firstName],
+            ["Achternaam", lastName],
+            ["Leeftijd", age],
+            ["Postcode", postalCode],
+            ["Bezorgfrequentie", deliveryFrequency],
+            ["Opmerking", comment],
+            ["Akkoord voorwaarden", tos]
+        ]);
     }
 
     return (
         <>
-            <form onSubmit={handleSubmit} className="container">
-                <section className="fruit-select-section">
-                    <h1>Fruitmand bezorgservice</h1>
-                    <FruitContainer
-                        fruitIcon={"🍓"}
-                        fruitName={"Aardbeien"}
-                        counter={fruitCounter.strawberries}
-                        setCounter={(value)=>handleFruitChange("strawberries",value)}
-                        isActive={fruitCounter.strawberries > 0}
-                    />
 
-                    <FruitContainer
-                        fruitIcon={"🍌"}
-                        fruitName={"Bananen"}
-                        counter={fruitCounter.bananas}
-                        setCounter={(value)=>handleFruitChange("bananas",value)}
-                    />
+            <div className="outer-container">
+                <div className="content-wrapper">
+                <Header
+                    imgUrl={banner}/>
+                <div className="inner-container">
 
-                    <FruitContainer
-                        fruitIcon={"🍏"}
-                        fruitName={"Appels"}
-                        counter={fruitCounter.apples}
-                        setCounter={(value)=>handleFruitChange("apples",value)}
-                    />
+                    <form onSubmit={handleSubmit} className="container">
+                        <section className="fruit-select-section">
+                            <h1>Fruitmand bezorgservice</h1>
+                            <FruitContainer
+                                fruitIcon={"🍓"}
+                                fruitName={"Aardbeien"}
+                                counter={fruitCounter.strawberries}
+                                setCounter={(value) => handleFruitChange("strawberries", value)}
+                                isActive={fruitCounter.strawberries > 0}
+                            />
 
-                    <FruitContainer
-                        fruitIcon={"🥝"}
-                        fruitName={"Kiwi's"}
-                        counter={fruitCounter.kiwis}
-                        setCounter={(value)=>handleFruitChange("kiwis",value)}
-                    />
-                    <Button
-                    type={"button"}
-                    onClick={resetAllStates}>
-                        Reset
-                    </Button>
-                </section>
+                            <FruitContainer
+                                fruitIcon={"🍌"}
+                                fruitName={"Bananen"}
+                                counter={fruitCounter.bananas}
+                                setCounter={(value) => handleFruitChange("bananas", value)}
+                            />
 
-                <section className="form-section">
-                    <InputField
-                        label={"Voornaam"}
-                        type={"text"}
-                        id={"firstName"}
-                        value={firstName}
-                        setterFunction={setFirstName}
-                    />
+                            <FruitContainer
+                                fruitIcon={"🍏"}
+                                fruitName={"Appels"}
+                                counter={fruitCounter.apples}
+                                setCounter={(value) => handleFruitChange("apples", value)}
+                            />
 
-                    <InputField
-                        label={"Achternaam"}
-                        type={"text"}
-                        id={"lastName"}
-                        value={lastName}
-                        setterFunction={setLastName}
-                    />
+                            <FruitContainer
+                                fruitIcon={"🥝"}
+                                fruitName={"Kiwi's"}
+                                counter={fruitCounter.kiwis}
+                                setCounter={(value) => handleFruitChange("kiwis", value)}
+                            />
+                            <Button
+                                type={"button"}
+                                onClick={resetAllStates}>
+                                Reset
+                            </Button>
+                        </section>
 
-                    <InputField
-                        label={"Leeftijd"}
-                        type={"number"}
-                        id={"age"}
-                        value={age}
-                        setterFunction={setAge}
-                    />
+                        <section className="form-section">
+                            <InputField
+                                label={"Voornaam"}
+                                type={"text"}
+                                id={"firstName"}
+                                value={firstName}
+                                setterFunction={setFirstName}
+                            />
 
-                    <InputField
-                        label={"Postcode"}
-                        type={"text"}
-                        id={"postalCode"}
-                        value={postalCode}
-                        setterFunction={setPostalCode}
-                    />
+                            <InputField
+                                label={"Achternaam"}
+                                type={"text"}
+                                id={"lastName"}
+                                value={lastName}
+                                setterFunction={setLastName}
+                            />
 
-                    <SelectField
-                    label={"Bezorgfrequentie"}
-                    id={"deliveryFrequency"}
-                    value={deliveryFrequency}
-                    setterFunction={setDeliveryFrequency}
-                    >
-                        <option value="week">Iedere week</option>
-                        <option value="2weeks">Om de week</option>
-                        <option value="month">Iedere maand</option>
-                    </SelectField>
+                            <InputField
+                                label={"Leeftijd"}
+                                type={"number"}
+                                id={"age"}
+                                value={age}
+                                setterFunction={setAge}
+                            />
 
-                    <InputField
-                        label={"Overdag"}
-                        type={"radio"}
-                        value={"day"}
-                        name={"momentOfTheDay"}
-                        checked={momentOfTheDay === "day"}
-                        setterFunction={setMomentOfTheDay}
-                    />
+                            <InputField
+                                label={"Postcode"}
+                                type={"text"}
+                                id={"postalCode"}
+                                value={postalCode}
+                                setterFunction={setPostalCode}
+                            />
 
-                    <InputField
-                        label={"'s Avonds"}
-                        type={"radio"}
-                        value={"evening"}
-                        name={"momentOfTheDay"}
-                        checked={momentOfTheDay === "evening"}
-                        setterFunction={setMomentOfTheDay}
-                    />
+                            <SelectField
+                                label={"Bezorgfrequentie"}
+                                id={"deliveryFrequency"}
+                                value={deliveryFrequency}
+                                setterFunction={setDeliveryFrequency}
+                            >
+                                <option value="week">Iedere week</option>
+                                <option value="2weeks">Om de week</option>
+                                <option value="month">Iedere maand</option>
+                            </SelectField>
 
-                    <TextareaField
-                        label={"Opmerking"}
-                        value={comment}
-                        id={"comment"}
-                        placeholder={"Typ hier een opmerking..."}
-                        setterFunction={setComment}
-                    />
+                            <InputField
+                                label={"Overdag"}
+                                type={"radio"}
+                                value={"day"}
+                                name={"momentOfTheDay"}
+                                checked={momentOfTheDay === "day"}
+                                setterFunction={setMomentOfTheDay}
+                            />
 
-                    <InputField
-                        label={"Ik ga akkoord met de voorwaarden"}
-                        type={"checkbox"}
-                        id={"tos"}
-                        checked={tos}
-                        setterFunction={setTos}
-                    />
+                            <InputField
+                                label={"'s Avonds"}
+                                type={"radio"}
+                                value={"evening"}
+                                name={"momentOfTheDay"}
+                                checked={momentOfTheDay === "evening"}
+                                setterFunction={setMomentOfTheDay}
+                            />
 
-                    <Button
-                        type={"submit"}
-                    >
-                        Verzenden
-                    </Button>
-                </section>
-            </form>
+                            <TextareaField
+                                label={"Opmerking"}
+                                value={comment}
+                                id={"comment"}
+                                placeholder={"Typ hier een opmerking..."}
+                                setterFunction={setComment}
+                            />
+
+                            <InputField
+                                label={"Ik ga akkoord met de voorwaarden"}
+                                type={"checkbox"}
+                                id={"tos"}
+                                checked={tos}
+                                setterFunction={setTos}
+                            />
+
+                            <Button
+                                type={"submit"}
+                            >
+                                Verzenden
+                            </Button>
+                        </section>
+                    </form>
+                </div>
+                </div>
+            </div>
             {/*<Footer*/}
             {/*    className={"footer"}*/}
             {/*/>*/}

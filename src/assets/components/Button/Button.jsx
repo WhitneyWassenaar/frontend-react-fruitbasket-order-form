@@ -1,4 +1,3 @@
-// eslint-disable-next-line react/prop-types
 function Button({type, onClick,children}) {
     return (
             <button

@@ -1,4 +1,3 @@
-// eslint-disable-next-line react/prop-types
 function TextareaField({label,id,value,setterFunction,placeholder}){
     return (
         <>
@@ -9,7 +8,6 @@ function TextareaField({label,id,value,setterFunction,placeholder}){
                 placeholder={placeholder}
                 onChange={(event) => setterFunction(event.target.value)}
             >
-
             </textarea>
         </>
     )

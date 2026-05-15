@@ -1,12 +1,15 @@
 import React from "react";
+
 import './App.css'
+import './assets/components/Footer/Footer.css';
+
 import FruitContainer from "./assets/components/FruitContainer/FruitContainer.jsx";
 import InputField from "./assets/components/InputField/InputField.jsx";
 import SelectField from "./assets/components/SelectField/SelectField.jsx";
 import TextareaField from "./assets/components/TextareaField/TextareaField.jsx";
 import Button from "./assets/components/Button/Button.jsx";
-import './assets/components/Footer/Footer.css';
-import Footer from "./assets/components/Footer/Footer.jsx";
+
+// import Footer from "./assets/components/Footer/Footer.jsx";
 
 function App() {
     const [strawberryCounter, setStrawberryCounter] = React.useState(0);
@@ -46,7 +49,6 @@ function App() {
                 ["Bezorgfrequentie",deliveryFrequency],
                 ["Opmerking",comment],
                 ["Akkoord voorwaarden",tos]
-
             ]);
     }
 
@@ -81,7 +83,6 @@ function App() {
                         fruitName={"Kiwi's"}
                         counter={kiwiCounter}
                         setCounter={setKiwiCounter}
-
                     />
                     <Button
                     type={"button"}

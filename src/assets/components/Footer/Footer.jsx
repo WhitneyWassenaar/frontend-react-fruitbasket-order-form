@@ -1,5 +1,5 @@
 import "./Footer.css";
-// eslint-disable-next-line react/prop-types
+
 function Footer({className}) {
     return (
         <>

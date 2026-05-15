@@ -1,4 +1,3 @@
-// eslint-disable-next-line react/prop-types
 function SelectField({label,id,value,setterFunction,children}){
     return (
         <>

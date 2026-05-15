@@ -12,10 +12,26 @@ import Button from "./assets/components/Button/Button.jsx";
 // import Footer from "./assets/components/Footer/Footer.jsx";
 
 function App() {
-    const [strawberryCounter, setStrawberryCounter] = React.useState(0);
-    const [bananaCounter, setBananaCounter] = React.useState(0);
-    const [appleCounter, setAppleCounter] = React.useState(0);
-    const [kiwiCounter, setKiwiCounter] = React.useState(0);
+    // const [strawberryCounter, setStrawberryCounter] = React.useState(0);
+    // const [bananaCounter, setBananaCounter] = React.useState(0);
+    // const [appleCounter, setAppleCounter] = React.useState(0);
+    // const [kiwiCounter, setKiwiCounter] = React.useState(0);
+    // Niet meer nodig want ik gebruik nu de functie: handleFruitChange
+
+    const [fruitCounter,setFruitCounter] = React.useState({
+        strawberries:0,
+        bananas:0,
+        apples:0,
+        kiwis:0
+    })
+
+    function handleFruitChange(fruitName,value) {
+        setFruitCounter((previousState) => ({
+            ...previousState,
+            [fruitName]:value,
+        }))
+
+    }
 
     const [firstName, setFirstName] = React.useState("");
     const [lastName, setLastName] = React.useState("");
@@ -27,10 +43,12 @@ function App() {
     const [tos, setTos] = React.useState(false);
 
     function resetAllStates() {
-        setStrawberryCounter(0);
-        setBananaCounter(0);
-        setAppleCounter(0);
-        setKiwiCounter(0);
+      setFruitCounter({
+          strawberries:0,
+          bananas:0,
+          apples:0,
+          kiwis:0
+      })
     }
 
     function handleSubmit(event) {
@@ -38,10 +56,10 @@ function App() {
         console.log("Verzonden");
         console.log([
 
-                ["Kiwi's",kiwiCounter],
-                ["Aardbeien",strawberryCounter],
-                ["Bananen",bananaCounter],
-                ["Appels",appleCounter],
+                ["Kiwi's",fruitCounter.kiwis],
+                ["Aardbeien",fruitCounter.strawberries],
+                ["Bananen",fruitCounter.bananas],
+                ["Appels",fruitCounter.apples],
                 ["Voornaam",firstName],
                 ["Achternaam",lastName],
                 ["Leeftijd",age],
@@ -60,29 +78,29 @@ function App() {
                     <FruitContainer
                         fruitIcon={"🍓"}
                         fruitName={"Aardbeien"}
-                        counter={strawberryCounter}
-                        setCounter={setStrawberryCounter}
+                        counter={fruitCounter.strawberries}
+                        setCounter={(value)=>handleFruitChange("strawberries",value)}
                     />
 
                     <FruitContainer
                         fruitIcon={"🍌"}
                         fruitName={"Bananen"}
-                        counter={bananaCounter}
-                        setCounter={setBananaCounter}
+                        counter={fruitCounter.bananas}
+                        setCounter={(value)=>handleFruitChange("bananas",value)}
                     />
 
                     <FruitContainer
                         fruitIcon={"🍏"}
                         fruitName={"Appels"}
-                        counter={appleCounter}
-                        setCounter={setAppleCounter}
+                        counter={fruitCounter.apples}
+                        setCounter={(value)=>handleFruitChange("apples",value)}
                     />
 
                     <FruitContainer
                         fruitIcon={"🥝"}
                         fruitName={"Kiwi's"}
-                        counter={kiwiCounter}
-                        setCounter={setKiwiCounter}
+                        counter={fruitCounter.kiwis}
+                        setCounter={(value)=>handleFruitChange("kiwis",value)}
                     />
                     <Button
                     type={"button"}

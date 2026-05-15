@@ -80,6 +80,7 @@ function App() {
                         fruitName={"Aardbeien"}
                         counter={fruitCounter.strawberries}
                         setCounter={(value)=>handleFruitChange("strawberries",value)}
+                        isActive={fruitCounter.strawberries > 0}
                     />
 
                     <FruitContainer

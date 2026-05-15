@@ -12,3 +12,7 @@ button {
     padding: 0 15px 0 15px;
 }
 
+.active {
+    border:10px solid deeppink;
+
+}

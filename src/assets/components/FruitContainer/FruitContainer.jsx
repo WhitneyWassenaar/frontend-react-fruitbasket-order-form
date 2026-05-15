@@ -1,8 +1,8 @@
 import "./FruitContainer.css";
 
-function FruitContainer({fruitIcon, fruitName, counter, setCounter}) {
+function FruitContainer({fruitIcon, fruitName, counter, setCounter,isActive}) {
     return (
-        <div className="fruit-container">
+        <div className={`fruit-container ${isActive ? "active" : ""}`}>
             <h2>{fruitIcon}{fruitName}</h2>
 
             <button

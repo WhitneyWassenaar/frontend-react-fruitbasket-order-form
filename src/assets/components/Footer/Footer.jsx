@@ -1,9 +1,9 @@
 import "./Footer.css";
 
-function Footer({className}) {
+function Footer() {
     return (
         <>
-        <footer className={className}>
+        <footer className="footer">
             <p>© 2026 Fruitmand bezorgservice</p>
         </footer>
         </>

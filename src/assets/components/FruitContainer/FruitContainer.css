@@ -1,18 +1,71 @@
 .fruit-container {
-    border: 2px solid black;
+    /*border: 2px solid black;*/
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: stretch;
     width: 100%;
     max-width: 600px;
     font-family: sans-serif,Arial;
 }
+.button-wrapper {
+    /*border: 3px solid black;*/
+    display: flex;
+    justify-content: space-between;
+    flex: 0 0 150px;
+}
+
 
 button {
     padding: 0 15px 0 15px;
+    border-radius: 20px;
+    font-size: 20px;
+}
+
+.button-minus {
+    background-color: #dd1e1e;
+}
+
+.button-plus {
+    background-color: #10cd10;
+}
+
+.button-minus:hover,
+.button-plus:hover {
+    filter: brightness(70%);
 }
 
 .active {
-    border:10px solid deeppink;
+    animation: wiggle 1s ease-in-out infinite;
 
 }
+.counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fruit-icon{
+   font-size: 30px;
+}
+/*Fruit icoontje laten bewegen*/
+
+@keyframes wiggle {
+    0% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-30deg);
+    }
+    50% {
+        transform: rotate(5deg);
+    }
+    75% {
+        transform: rotate(-30deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+
+}
+
+

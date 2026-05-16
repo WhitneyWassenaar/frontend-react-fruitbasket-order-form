@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Schoolbell&display=swap');
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Schoolbell', cursive;
+
+}
+
+body {
+    height: 100vh;
+    background: #bee88e;
+    background: linear-gradient(0deg,rgba(190, 232, 142, 1) 0%, rgba(224, 241, 187, 1) 10%, rgba(241, 225, 187, 1) 100%);
+}
+.outer-container {
+    /*border:1px dashed blue;*/
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.inner-container {
+    background-color: rgba(255, 250, 243, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+}
+
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+
+}
+.container {
+    /*border:1px dashed red;*/
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width:100%;
+    padding:5px;
+
+}
+
+.fruit-select-section {
+    /*border:1px dashed purple;*/
+    flex-basis: 400px;
+    min-height:500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.form-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /*border:1px dashed brown;*/
+    min-height:500px;
+}
+
+.input-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    /*border:1px dashed orange;*/
+    gap: 5px;
+}
+
+.tov-wrapper {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    gap:10px;
+}
+.radio-wrapper {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    gap:10px;
+}
